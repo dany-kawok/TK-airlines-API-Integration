@@ -15,35 +15,6 @@ type IATA_AirlineProfileRQ struct {
 	Request           Request           `xml:"n1:Request"`
 }
 
-type DistributionChain struct {
-	DistributionChainLinks []DistributionChainLink `xml:"cns:DistributionChainLink"`
-}
-
-type DistributionChainLink struct {
-	Ordinal          int               `xml:"cns:Ordinal,omitempty"`
-	OrgRole          string            `xml:"cns:OrgRole,omitempty"`
-	ParticipatingOrg *ParticipatingOrg `xml:"cns:ParticipatingOrg,omitempty"`
-	SalesAgent       *SalesAgent       `xml:"cns:SalesAgent,omitempty"`
-	SalesBranch      *SalesBranch      `xml:"cns:SalesBranch,omitempty"`
-}
-
-type ParticipatingOrg struct {
-	Name  string `xml:"cns:Name,omitempty"`
-	OrgID string `xml:"cns:OrgID"`
-}
-
-type SalesAgent struct {
-	SalesAgentId string `xml:"cns:SalesAgentID"`
-}
-type SalesBranch struct {
-	SalesBranchId string `xml:"cns:SalesBranchID"`
-}
-
-type PayloadAttributes struct {
-	CorrelationID string `xml:"cns:CorrelationID,omitempty"`
-	TrxID         string `xml:"cns:TrxID,omitempty"`
-}
-
 type Request struct {
 	AirlineProfileFilterCriteria AirlineProfileFilterCriteria `xml:"cns:AirlineProfileFilterCriteria,omitempty"`
 }
@@ -53,30 +24,6 @@ type AirlineProfileFilterCriteria struct {
 }
 type AirlineProfileCriteria struct {
 	OwnerCode string `xml:"cns:OwnerCode"`
-}
-
-func defaultDistributionChain() DistributionChain {
-	return DistributionChain{
-		DistributionChainLinks: []DistributionChainLink{
-			{
-				Ordinal: 1,
-				OrgRole: "Seller",
-				ParticipatingOrg: &ParticipatingOrg{
-					Name:  "TKDirect",
-					OrgID: "251711761",
-				},
-				SalesAgent:  &SalesAgent{SalesAgentId: "WS"},
-				SalesBranch: &SalesBranch{SalesBranchId: "9RC"},
-			},
-			{
-				Ordinal: 2,
-				OrgRole: "Carrier",
-				ParticipatingOrg: &ParticipatingOrg{
-					OrgID: "TK",
-				},
-			},
-		},
-	}
 }
 
 func NewAirlineProfileRQ(correlationID, trxID, ownerCode string) IATA_AirlineProfileRQ {

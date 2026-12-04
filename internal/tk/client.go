@@ -31,7 +31,19 @@ func NewClient(config TKConfig) *Client {
 	}
 }
 
-func (c *Client) GetAirlineProfile(correlationID, trxID string) (*IATAAirlineProfileRS, error) {
+type RouteKey struct {
+	Origin      string
+	Destination string
+}
+
+type RouteMap map[RouteKey]bool
+
+func (r RouteMap) IsValid(origin, destination string) bool {
+
+	return r[RouteKey{Origin: origin, Destination: destination}]
+}
+
+func (c *Client) GetAirlineProfile(correlationID, trxID string) (*RouteMap, error) {
 
 	reqPayload := NewAirlineProfileRQ(correlationID, trxID, "TK")
 	xmlBytes, err := xml.Marshal(reqPayload)
@@ -68,7 +80,28 @@ func (c *Client) GetAirlineProfile(correlationID, trxID string) (*IATAAirlinePro
 	if err := xml.NewDecoder(resp.Body).Decode(&res); err != nil {
 		return nil, fmt.Errorf("decode response: %w", err)
 	}
-	return &res, nil
+
+	criteria := res.Response.AirlineProfile.AirlineProfileDataItem.OfferFilterCriteria
+	routesDirectionalMap := make(RouteMap, len(criteria))
+	for _, route := range criteria {
+
+		od := route.OfferFilterCriteriaChoice.OfferFilterCriteriawithOriginandDest
+		origin := od.OfferOriginPoint.IATALocationCode
+		destination := od.OfferDestPoint.IATALocationCode
+		dir := od.DirectionalIndText
+
+		if dir == "1" || dir == "3" {
+			routesDirectionalMap[RouteKey{Origin: origin, Destination: destination}] = true
+			routesDirectionalMap[RouteKey{Origin: destination, Destination: origin}] = true
+		}
+
+		if dir == "2" || dir == "3" {
+			routesDirectionalMap[RouteKey{Origin: origin, Destination: destination}] = true
+			routesDirectionalMap[RouteKey{Origin: destination, Destination: origin}] = true
+		}
+
+	}
+	return &routesDirectionalMap, nil
 
 }
 

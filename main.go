@@ -12,12 +12,14 @@ import (
 func main() {
 
 	TKClient := tk.NewClient(loadConfig())
-	resp, err := TKClient.GetAirlineProfile("1", "1-gnk-11580")
+	routeMap, err := TKClient.GetAirlineProfile("1", "1-gnk-11580")
 	if err != nil {
 		log.Fatalf("response error: %v", err)
 	}
 
-	fmt.Printf("Total routes: %d\n", len(resp.Response.AirlineProfile.AirlineProfileDataItem.OfferFilterCriteria))
+	fmt.Println(routeMap.IsValid("SOF", "AMM"))
+
+	fmt.Println(routeMap.IsValid("AMM", "SOF"))
 
 }
 

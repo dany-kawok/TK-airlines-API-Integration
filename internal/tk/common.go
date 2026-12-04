@@ -27,6 +27,8 @@ type SalesBranch struct {
 type PayloadAttributes struct {
 	CorrelationID string `xml:"cns:CorrelationID,omitempty"`
 	TrxID         string `xml:"cns:TrxID,omitempty"`
+	PrimaryLangID string `xml:"cns:PrimaryLangID,omitempty"`
+	VersionNumber string `xml:"cns:VersionNumber,omitempty"`
 }
 
 func defaultDistributionChain() DistributionChain {

@@ -43,6 +43,48 @@ func (r RouteMap) IsValid(origin, destination string) bool {
 	return r[RouteKey{Origin: origin, Destination: destination}]
 }
 
+func (c *Client) AirShopping(correlationID, trxID string, request ShoppingRequest) (*IATAAirShoppingRS, error) {
+
+	reqPayload := NewAirlineShoppingRQ(correlationID, trxID, request)
+	xmlBytes, err := xml.Marshal(reqPayload)
+	if err != nil {
+		return nil, fmt.Errorf("marshal request: %w", err)
+	}
+
+	httpReq, err := http.NewRequest(http.MethodPost, c.config.BaseUrl+"/shop", bytes.NewBuffer(xmlBytes))
+
+	if err != nil {
+		return nil, fmt.Errorf("create request: %w", err)
+	}
+
+	token, err := c.getToken()
+	if err != nil {
+		return nil, fmt.Errorf("token problem: %w", err)
+	}
+
+	httpReq.Header.Set("Content-Type", "application/xml")
+	httpReq.Header.Set("Authorization", "Bearer "+token)
+
+	resp, err := c.httpClient.Do(httpReq)
+	if err != nil {
+		return nil, fmt.Errorf("send request: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("unexpected status %s: %s", resp.Status, string(body))
+	}
+
+	var res IATAAirShoppingRS
+	if err := xml.NewDecoder(resp.Body).Decode(&res); err != nil {
+		return nil, fmt.Errorf("decode response: %w", err)
+	}
+
+	return &res, nil
+
+}
+
 func (c *Client) GetAirlineProfile(correlationID, trxID string) (*RouteMap, error) {
 
 	reqPayload := NewAirlineProfileRQ(correlationID, trxID, "TK")

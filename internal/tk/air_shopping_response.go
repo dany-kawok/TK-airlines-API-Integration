@@ -3,7 +3,7 @@ package tk
 
 import "encoding/xml"
 
-// IATAAirShoppingRS was generated 2026-12-04 17:47:37 by danny on danny-ASUS-TUF-Gaming-F15-FX506HF-FX506HF with zek dev.
+// IATAAirShoppingRS was generated 2026-12-05 01:54:03 by danny on danny-ASUS-TUF-Gaming-F15-FX506HF-FX506HF with zek dev.
 type IATAAirShoppingRS struct {
 	XMLName  xml.Name `xml:"IATA_AirShoppingRS"`
 	Xmlns    string   `xml:"xmlns,attr"`
@@ -70,16 +70,16 @@ type IATAAirShoppingRS struct {
 			} `xml:"DatedOperatingLegList"`
 			DatedOperatingSegmentList struct {
 				DatedOperatingSegment []struct {
-					CarrierDesigCode                 string `xml:"CarrierDesigCode"`
-					CarrierName                      string `xml:"CarrierName"`
-					DatedOperatingLegRefID           string `xml:"DatedOperatingLegRefID"`
-					DatedOperatingSegmentId          string `xml:"DatedOperatingSegmentId"`
-					Duration                         string `xml:"Duration"`
-					OperatingCarrierFlightNumberText string `xml:"OperatingCarrierFlightNumberText"`
+					CarrierDesigCode                 string   `xml:"CarrierDesigCode"`
+					CarrierName                      string   `xml:"CarrierName"`
+					DatedOperatingLegRefID           []string `xml:"DatedOperatingLegRefID"`
+					DatedOperatingSegmentId          string   `xml:"DatedOperatingSegmentId"`
+					Duration                         string   `xml:"Duration"`
+					OperatingCarrierFlightNumberText string   `xml:"OperatingCarrierFlightNumberText"`
 				} `xml:"DatedOperatingSegment"`
 			} `xml:"DatedOperatingSegmentList"`
 			OriginDestList struct {
-				OriginDest struct {
+				OriginDest []struct {
 					DestCode        string   `xml:"DestCode"`
 					OriginCode      string   `xml:"OriginCode"`
 					OriginDestID    string   `xml:"OriginDestID"`
@@ -88,9 +88,9 @@ type IATAAirShoppingRS struct {
 			} `xml:"OriginDestList"`
 			PaxJourneyList struct {
 				PaxJourney []struct {
-					Duration        string `xml:"Duration"`
-					PaxJourneyID    string `xml:"PaxJourneyID"`
-					PaxSegmentRefID string `xml:"PaxSegmentRefID"`
+					Duration        string   `xml:"Duration"`
+					PaxJourneyID    string   `xml:"PaxJourneyID"`
+					PaxSegmentRefID []string `xml:"PaxSegmentRefID"`
 				} `xml:"PaxJourney"`
 			} `xml:"PaxJourneyList"`
 			PaxList struct {
@@ -149,24 +149,37 @@ type IATAAirShoppingRS struct {
 						BaggageAllowanceRefID   string `xml:"BaggageAllowanceRefID"`
 						OfferFlightAssociations struct {
 							PaxSegmentReferences struct {
-								PaxSegmentRefID string `xml:"PaxSegmentRefID"`
+								PaxSegmentRefID []string `xml:"PaxSegmentRefID"`
 							} `xml:"PaxSegmentReferences"`
 						} `xml:"OfferFlightAssociations"`
 						PaxRefID []string `xml:"PaxRefID"`
 					} `xml:"BaggageAssociations"`
 					JourneyOverview struct {
-						JourneyPriceClass struct {
+						JourneyPriceClass []struct {
 							PaxJourneyRefID string `xml:"PaxJourneyRefID"`
 							PriceClassRefID string `xml:"PriceClassRefID"`
 						} `xml:"JourneyPriceClass"`
 					} `xml:"JourneyOverview"`
 					OfferExpirationTimeLimitDateTime string `xml:"OfferExpirationTimeLimitDateTime"`
 					OfferID                          string `xml:"OfferID"`
-					OfferItem                        struct {
-						FareDetail struct {
-							FareComponent struct {
-								NegotiatedCode  string `xml:"NegotiatedCode"`
-								PaxSegmentRefID string `xml:"PaxSegmentRefID"`
+					OfferItem                        []struct {
+						FareDetail []struct {
+							FareComponent []struct {
+								ChangeRestrictions struct {
+									Fee struct {
+										Amount struct {
+											Text    string `xml:",chardata"`
+											CurCode string `xml:"CurCode,attr"`
+										} `xml:"Amount"`
+									} `xml:"Fee"`
+								} `xml:"ChangeRestrictions"`
+								FareRule struct {
+									Remark struct {
+										RemarkText string `xml:"RemarkText"`
+									} `xml:"Remark"`
+								} `xml:"FareRule"`
+								NegotiatedCode  string   `xml:"NegotiatedCode"`
+								PaxSegmentRefID []string `xml:"PaxSegmentRefID"`
 								Price           struct {
 									EquivAmount struct {
 										Text    string `xml:",chardata"`
@@ -186,14 +199,6 @@ type IATAAirShoppingRS struct {
 								RBD struct {
 									RBDCode string `xml:"RBD_Code"`
 								} `xml:"RBD"`
-								ChangeRestrictions struct {
-									Fee struct {
-										Amount struct {
-											Text    string `xml:",chardata"`
-											CurCode string `xml:"CurCode,attr"`
-										} `xml:"Amount"`
-									} `xml:"Fee"`
-								} `xml:"ChangeRestrictions"`
 								CancelRestrictions struct {
 									Fee struct {
 										Amount struct {
@@ -242,12 +247,12 @@ type IATAAirShoppingRS struct {
 						Service []struct {
 							OfferServiceAssociation struct {
 								PaxJourneyRef struct {
-									PaxJourneyRefID string `xml:"PaxJourneyRefID"`
+									PaxJourneyRefID []string `xml:"PaxJourneyRefID"`
 								} `xml:"PaxJourneyRef"`
 								ServiceDefinitionRef struct {
 									OfferFlightAssociations struct {
 										PaxJourneyRef struct {
-											PaxJourneyRefID string `xml:"PaxJourneyRefID"`
+											PaxJourneyRefID []string `xml:"PaxJourneyRefID"`
 										} `xml:"PaxJourneyRef"`
 									} `xml:"OfferFlightAssociations"`
 									ServiceDefinitionRefID string `xml:"ServiceDefinitionRefID"`
@@ -257,13 +262,13 @@ type IATAAirShoppingRS struct {
 							ServiceID string   `xml:"ServiceID"`
 						} `xml:"Service"`
 					} `xml:"OfferItem"`
-					OwnerCode          string `xml:"OwnerCode"`
-					PTCOfferParameters struct {
+					OwnerCode          string   `xml:"OwnerCode"`
+					PenaltyRefID       []string `xml:"PenaltyRefID"`
+					PTCOfferParameters []struct {
 						PaxRefID         []string `xml:"PaxRefID"`
 						PTCPricedCode    string   `xml:"PTC_PricedCode"`
 						PTCRequestedCode string   `xml:"PTC_RequestedCode"`
 					} `xml:"PTC_OfferParameters"`
-					PenaltyRefID []string `xml:"PenaltyRefID"`
 				} `xml:"Offer"`
 			} `xml:"CarrierOffers"`
 		} `xml:"OffersGroup"`

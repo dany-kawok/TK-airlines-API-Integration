@@ -54,3 +54,10 @@ func defaultDistributionChain() DistributionChain {
 		},
 	}
 }
+
+type NDCError struct {
+	Code       string `xml:"Code"`
+	DescText   string `xml:"DescText"`
+	StatusText string `xml:"StatusText"`
+	TypeCode   string `xml:"TypeCode"`
+}

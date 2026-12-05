@@ -53,4 +53,6 @@ type IATAAirlineProfileRS struct {
 		TrxID         string `xml:"TrxID"`
 		VersionNumber string `xml:"VersionNumber"`
 	} `xml:"PayloadAttributes"`
+
+	Error []NDCError `xml:"Error"`
 }

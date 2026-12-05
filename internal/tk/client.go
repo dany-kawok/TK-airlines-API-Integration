@@ -81,6 +81,10 @@ func (c *Client) AirShopping(correlationID, trxID string, request ShoppingReques
 		return nil, fmt.Errorf("decode response: %w", err)
 	}
 
+	if len(res.Error) > 0 {
+		return nil, fmt.Errorf("TK API error [%s]: %s", res.Error[0].Code, res.Error[0].DescText)
+	}
+
 	return &res, nil
 
 }
@@ -121,6 +125,10 @@ func (c *Client) GetAirlineProfile(correlationID, trxID string) (*RouteMap, erro
 	var res IATAAirlineProfileRS
 	if err := xml.NewDecoder(resp.Body).Decode(&res); err != nil {
 		return nil, fmt.Errorf("decode response: %w", err)
+	}
+
+	if len(res.Error) > 0 {
+		return nil, fmt.Errorf("TK API error [%s]: %s", res.Error[0].Code, res.Error[0].DescText)
 	}
 
 	criteria := res.Response.AirlineProfile.AirlineProfileDataItem.OfferFilterCriteria

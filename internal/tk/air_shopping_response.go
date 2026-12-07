@@ -28,23 +28,7 @@ type IATAAirShoppingRS struct {
 				} `xml:"BaggageAllowance"`
 			} `xml:"BaggageAllowanceList"`
 			DatedMarketingSegmentList struct {
-				DatedMarketingSegment []struct {
-					Arrival struct {
-						AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
-						IATALocationCode          string `xml:"IATA_LocationCode"`
-						StationName               string `xml:"StationName"`
-					} `xml:"Arrival"`
-					CarrierDesigCode           string `xml:"CarrierDesigCode"`
-					CarrierName                string `xml:"CarrierName"`
-					DatedMarketingSegmentId    string `xml:"DatedMarketingSegmentId"`
-					DatedOperatingSegmentRefId string `xml:"DatedOperatingSegmentRefId"`
-					Dep                        struct {
-						AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
-						IATALocationCode          string `xml:"IATA_LocationCode"`
-						StationName               string `xml:"StationName"`
-					} `xml:"Dep"`
-					MarketingCarrierFlightNumberText string `xml:"MarketingCarrierFlightNumberText"`
-				} `xml:"DatedMarketingSegment"`
+				DatedMarketingSegment []DatedMarketingSegment `xml:"DatedMarketingSegment"`
 			} `xml:"DatedMarketingSegmentList"`
 			DatedOperatingLegList struct {
 				DatedOperatingLeg []struct {
@@ -87,11 +71,7 @@ type IATAAirShoppingRS struct {
 				} `xml:"OriginDest"`
 			} `xml:"OriginDestList"`
 			PaxJourneyList struct {
-				PaxJourney []struct {
-					Duration        string   `xml:"Duration"`
-					PaxJourneyID    string   `xml:"PaxJourneyID"`
-					PaxSegmentRefID []string `xml:"PaxSegmentRefID"`
-				} `xml:"PaxJourney"`
+				PaxJourney []PaxJourney `xml:"PaxJourney"`
 			} `xml:"PaxJourneyList"`
 			PaxList struct {
 				Pax []struct {
@@ -119,16 +99,7 @@ type IATAAirShoppingRS struct {
 				} `xml:"Penalty"`
 			} `xml:"PenaltyList"`
 			PriceClassList struct {
-				PriceClass []struct {
-					CabinType struct {
-						CabinTypeCode string `xml:"CabinTypeCode"`
-						CabinTypeName string `xml:"CabinTypeName"`
-					} `xml:"CabinType"`
-					Code          string `xml:"Code"`
-					FareBasisCode string `xml:"FareBasisCode"`
-					Name          string `xml:"Name"`
-					PriceClassID  string `xml:"PriceClassID"`
-				} `xml:"PriceClass"`
+				PriceClass []PriceClass `xml:"PriceClass"`
 			} `xml:"PriceClassList"`
 			ServiceDefinitionList struct {
 				ServiceDefinition []struct {
@@ -300,4 +271,39 @@ type IATAAirShoppingRS struct {
 		VersionNumber string `xml:"VersionNumber"`
 	} `xml:"PayloadAttributes"`
 	Error []NDCError `xml:"Error"`
+}
+
+type DatedMarketingSegment struct {
+	Arrival struct {
+		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
+		IATALocationCode          string `xml:"IATA_LocationCode"`
+		StationName               string `xml:"StationName"`
+	} `xml:"Arrival"`
+	CarrierDesigCode           string `xml:"CarrierDesigCode"`
+	CarrierName                string `xml:"CarrierName"`
+	DatedMarketingSegmentId    string `xml:"DatedMarketingSegmentId"`
+	DatedOperatingSegmentRefId string `xml:"DatedOperatingSegmentRefId"`
+	Dep                        struct {
+		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
+		IATALocationCode          string `xml:"IATA_LocationCode"`
+		StationName               string `xml:"StationName"`
+	} `xml:"Dep"`
+	MarketingCarrierFlightNumberText string `xml:"MarketingCarrierFlightNumberText"`
+}
+
+type PaxJourney struct {
+	Duration        string   `xml:"Duration"`
+	PaxJourneyID    string   `xml:"PaxJourneyID"`
+	PaxSegmentRefID []string `xml:"PaxSegmentRefID"`
+}
+
+type PriceClass struct {
+	CabinType struct {
+		CabinTypeCode string `xml:"CabinTypeCode"`
+		CabinTypeName string `xml:"CabinTypeName"`
+	} `xml:"CabinType"`
+	Code          string `xml:"Code"`
+	FareBasisCode string `xml:"FareBasisCode"`
+	Name          string `xml:"Name"`
+	PriceClassID  string `xml:"PriceClassID"`
 }

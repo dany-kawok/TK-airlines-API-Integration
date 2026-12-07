@@ -1,0 +1,341 @@
+<Offer>
+                    <BaggageAssociations>
+                        <BaggageAllowanceRefID>FBA1</BaggageAllowanceRefID>
+                        <OfferFlightAssociations>
+                            <PaxSegmentReferences>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                            </PaxSegmentReferences>
+                        </OfferFlightAssociations>
+                        <PaxRefID>PAX_2</PaxRefID>
+                        <PaxRefID>PAX_1</PaxRefID>
+                    </BaggageAssociations>
+                    <BaggageAssociations>
+                        <BaggageAllowanceRefID>FBA0</BaggageAllowanceRefID>
+                        <OfferFlightAssociations>
+                            <PaxSegmentReferences>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                            </PaxSegmentReferences>
+                        </OfferFlightAssociations>
+                        <PaxRefID>PAX_3</PaxRefID>
+                    </BaggageAssociations>
+                    <BaggageAssociations>
+                        <BaggageAllowanceRefID>CAB1</BaggageAllowanceRefID>
+                        <OfferFlightAssociations>
+                            <PaxSegmentReferences>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                            </PaxSegmentReferences>
+                        </OfferFlightAssociations>
+                        <PaxRefID>PAX_2</PaxRefID>
+                        <PaxRefID>PAX_3</PaxRefID>
+                        <PaxRefID>PAX_1</PaxRefID>
+                    </BaggageAssociations>
+                    <JourneyOverview>
+                        <JourneyPriceClass>
+                            <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                            <PriceClassRefID>PC_1</PriceClassRefID>
+                        </JourneyPriceClass>
+                        <JourneyPriceClass>
+                            <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                            <PriceClassRefID>PC_2</PriceClassRefID>
+                        </JourneyPriceClass>
+                    </JourneyOverview>
+                    <OfferExpirationTimeLimitDateTime>2026-12-05T21:02:47.463Z</OfferExpirationTimeLimitDateTime>
+                    <OfferID>FD812C0881A76487287B0C8BF7ECDEA7A-R0B0F3B1F4</OfferID>
+                    <OfferItem>
+                        <FareDetail>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">217.50</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">160.24</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">377.74</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>O,O</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">95.00</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">180.00</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">275.00</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>P,P</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <Price>
+                                <EquivAmount CurCode="JOD">312.50</EquivAmount>
+                                <TaxSummary>
+                                    <TotalTaxAmount CurCode="JOD">340.24</TotalTaxAmount>
+                                </TaxSummary>
+                                <TotalAmount CurCode="JOD">652.74</TotalAmount>
+                            </Price>
+                        </FareDetail>
+                        <FareDetail>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">163.20</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">160.24</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">323.44</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>O,O</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">71.20</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">180.00</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">251.20</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>P,P</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <Price>
+                                <EquivAmount CurCode="JOD">234.40</EquivAmount>
+                                <TaxSummary>
+                                    <TotalTaxAmount CurCode="JOD">340.24</TotalTaxAmount>
+                                </TaxSummary>
+                                <TotalAmount CurCode="JOD">574.64</TotalAmount>
+                            </Price>
+                        </FareDetail>
+                        <FareDetail>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_6</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_7</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">21.80</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">56.49</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">78.29</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>O,O</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <FareComponent>
+                                <ChangeRestrictions>
+                                    <Fee>
+                                        <Amount CurCode="JOD">70.90</Amount>
+                                    </Fee>
+                                </ChangeRestrictions>
+                                <FareRule>
+                                    <Remark>
+                                        <RemarkText>{SeatAvailability=9}</RemarkText>
+                                    </Remark>
+                                </FareRule>
+                                <NegotiatedCode>70J</NegotiatedCode>
+                                <PaxSegmentRefID>SEG_28</PaxSegmentRefID>
+                                <PaxSegmentRefID>SEG_29</PaxSegmentRefID>
+                                <Price>
+                                    <EquivAmount CurCode="JOD">9.50</EquivAmount>
+                                    <TaxSummary>
+                                        <TotalTaxAmount CurCode="JOD">0.00</TotalTaxAmount>
+                                    </TaxSummary>
+                                    <TotalAmount CurCode="JOD">9.50</TotalAmount>
+                                </Price>
+                                <RBD>
+                                    <RBD_Code>P,P</RBD_Code>
+                                </RBD>
+                            </FareComponent>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <Price>
+                                <EquivAmount CurCode="JOD">31.30</EquivAmount>
+                                <TaxSummary>
+                                    <TotalTaxAmount CurCode="JOD">56.49</TotalTaxAmount>
+                                </TaxSummary>
+                                <TotalAmount CurCode="JOD">87.79</TotalAmount>
+                            </Price>
+                        </FareDetail>
+                        <MandatoryInd>true</MandatoryInd>
+                        <OfferItemID>FD812C0881A76487287B0C8BF7ECDEA7A-R0B0F3B1F4-1</OfferItemID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">578.20</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">736.97</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">1315.17</TotalAmount>
+                        </Price>
+                        <Service>
+                            <OfferServiceAssociation>
+                                <PaxJourneyRef>
+                                    <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                                    <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                                </PaxJourneyRef>
+                            </OfferServiceAssociation>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <ServiceID>SVC_1</ServiceID>
+                        </Service>
+                        <Service>
+                            <OfferServiceAssociation>
+                                <ServiceDefinitionRef>
+                                    <OfferFlightAssociations>
+                                        <PaxJourneyRef>
+                                            <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                                            <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                                        </PaxJourneyRef>
+                                    </OfferFlightAssociations>
+                                    <ServiceDefinitionRefID>SRV1</ServiceDefinitionRefID>
+                                </ServiceDefinitionRef>
+                            </OfferServiceAssociation>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <ServiceID>SVC_3</ServiceID>
+                        </Service>
+                        <Service>
+                            <OfferServiceAssociation>
+                                <ServiceDefinitionRef>
+                                    <OfferFlightAssociations>
+                                        <PaxJourneyRef>
+                                            <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                                            <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                                        </PaxJourneyRef>
+                                    </OfferFlightAssociations>
+                                    <ServiceDefinitionRefID>SRV2</ServiceDefinitionRefID>
+                                </ServiceDefinitionRef>
+                            </OfferServiceAssociation>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <ServiceID>SVC_4</ServiceID>
+                        </Service>
+                        <Service>
+                            <OfferServiceAssociation>
+                                <ServiceDefinitionRef>
+                                    <OfferFlightAssociations>
+                                        <PaxJourneyRef>
+                                            <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                                            <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                                        </PaxJourneyRef>
+                                    </OfferFlightAssociations>
+                                    <ServiceDefinitionRefID>SRV7</ServiceDefinitionRefID>
+                                </ServiceDefinitionRef>
+                            </OfferServiceAssociation>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <ServiceID>SVC_5</ServiceID>
+                        </Service>
+                        <Service>
+                            <OfferServiceAssociation>
+                                <ServiceDefinitionRef>
+                                    <OfferFlightAssociations>
+                                        <PaxJourneyRef>
+                                            <PaxJourneyRefID>PJ_0_F_3</PaxJourneyRefID>
+                                            <PaxJourneyRefID>PJ_1_F_4</PaxJourneyRefID>
+                                        </PaxJourneyRef>
+                                    </OfferFlightAssociations>
+                                    <ServiceDefinitionRefID>SRV5</ServiceDefinitionRefID>
+                                </ServiceDefinitionRef>
+                            </OfferServiceAssociation>
+                            <PaxRefID>PAX_2</PaxRefID>
+                            <PaxRefID>PAX_3</PaxRefID>
+                            <PaxRefID>PAX_1</PaxRefID>
+                            <ServiceID>SVC_6</ServiceID>
+                        </Service>
+                    </OfferItem>
+                    <OwnerCode>TK</OwnerCode>
+                    <PenaltyRefID>PN_1</PenaltyRefID>
+                    <PTC_OfferParameters>
+                        <PaxRefID>PAX_1</PaxRefID>
+                        <PTC_PricedCode>ADT</PTC_PricedCode>
+                        <PTC_RequestedCode>ADT</PTC_RequestedCode>
+                    </PTC_OfferParameters>
+                    <PTC_OfferParameters>
+                        <PaxRefID>PAX_2</PaxRefID>
+                        <PTC_PricedCode>CHD</PTC_PricedCode>
+                        <PTC_RequestedCode>CHD</PTC_RequestedCode>
+                    </PTC_OfferParameters>
+                    <PTC_OfferParameters>
+                        <PaxRefID>PAX_3</PaxRefID>
+                        <PTC_PricedCode>INF</PTC_PricedCode>
+                        <PTC_RequestedCode>INF</PTC_RequestedCode>
+                    </PTC_OfferParameters>
+                </Offer>

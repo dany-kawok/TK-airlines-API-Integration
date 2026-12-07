@@ -43,7 +43,7 @@ func (r RouteMap) IsValid(origin, destination string) bool {
 	return r[RouteKey{Origin: origin, Destination: destination}]
 }
 
-func (c *Client) AirShopping(correlationID, trxID string, request ShoppingRequest) (*IATAAirShoppingRS, error) {
+func (c *Client) AirShopping(correlationID, trxID string, request ShoppingRequest) ([]FlightOffer, error) {
 
 	reqPayload := NewAirlineShoppingRQ(correlationID, trxID, request)
 	xmlBytes, err := xml.Marshal(reqPayload)
@@ -85,7 +85,9 @@ func (c *Client) AirShopping(correlationID, trxID string, request ShoppingReques
 		return nil, fmt.Errorf("TK API error [%s]: %s", res.Error[0].Code, res.Error[0].DescText)
 	}
 
-	return &res, nil
+	offers := mapAirShoppingRS(&res)
+
+	return offers, nil
 
 }
 

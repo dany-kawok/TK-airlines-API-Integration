@@ -6,6 +6,7 @@ type FlightOffer struct {
 	Currency   string
 	Expiration string
 	Journeys   []FlightJourney
+	offerItem  string
 }
 
 type FlightJourney struct {
@@ -23,7 +24,7 @@ type FlightSegment struct {
 	ArrivalTime   string
 }
 
-func MapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
+func mapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 
 	//1-marketing segments
 	marketingSegments := make(map[string]DatedMarketingSegment)
@@ -50,6 +51,9 @@ func MapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 	var offers []FlightOffer
 
 	for _, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
+		if len(offer.OfferItem) == 0 {
+			continue
+		}
 
 		var journeys []FlightJourney
 
@@ -96,6 +100,7 @@ func MapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 			Currency:   offer.OfferItem[0].Price.EquivAmount.CurCode,
 			Expiration: offer.OfferExpirationTimeLimitDateTime,
 			Journeys:   journeys,
+			offerItem:  offer.OfferItem[0].OfferItemID,
 		}
 		offers = append(offers, flightOffer)
 	}

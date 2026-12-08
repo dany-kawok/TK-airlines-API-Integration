@@ -1,30 +1,53 @@
 package tk
 
-type FlightOffer struct {
-	OfferID    string
-	TotalPrice string
-	Currency   string
-	Expiration string
-	Journeys   []FlightJourney
-	offerItem  string
+import (
+	"fmt"
+	"tk-api-first-glance/internal/domain"
+)
+
+var cabinTypeCodes = map[domain.CabinType]string{
+	domain.First:           "1",
+	domain.Business:        "2",
+	domain.Economy:         "3",
+	domain.EconomyPremium:  "4",
+	domain.BusinessPremium: "2", // or TK's exact code if different
+	domain.FirstPremium:    "1",
 }
 
-type FlightJourney struct {
-	Duration  string
-	CabinName string
-	FareBrand string
-	Segments  []FlightSegment
-}
-type FlightSegment struct {
-	CarrierCode   string
-	FlightNumber  string
-	Origin        string
-	Destination   string
-	DepartureTime string
-	ArrivalTime   string
+func mapAirShoppingRQ(req domain.SearchRequest) (ShoppingRequest, error) {
+	odc := []OriginDestCriteria{}
+
+	for i, itin := range req.Itineraries {
+
+		code, ok := cabinTypeCodes[itin.CabinType]
+		if !ok {
+			return ShoppingRequest{}, fmt.Errorf("unsupported cabin type: %s", itin.CabinType)
+		}
+		odc = append(odc, OriginDestCriteria{
+			CabinType:           []CabinType{{CabinTypeCode: code, PrefLevel: PrefLevel{PrefLevelCode: "Preferred"}}},
+			DestArrivalCriteria: DestArrivalCriteria{IATA_LocationCode: itin.Destination},
+			OriginDepCriteria:   OriginDepCriteria{IATA_LocationCode: itin.Origin, Date: itin.TravelDate},
+			OriginDestID:        fmt.Sprintf("OD%d", i+1),
+		})
+	}
+	passengers := []Pax{}
+	paxCount := 0
+	for _, passenger := range req.Passengers {
+
+		for i := 1; i <= passenger.Quantity; i++ {
+			paxCount++
+			passengers = append(passengers, Pax{PaxID: fmt.Sprintf("PAX_%d", paxCount), PTC: string(passenger.PassengerType)})
+		}
+	}
+	return ShoppingRequest{
+		FlightRequest: FlightRequest{FlightRequestOriginDestinationsCriteria: FlightRequestOriginDestinationsCriteria{
+			OriginDestCriteria: odc,
+		}},
+		PaxList: PaxList{Pax: passengers},
+	}, nil
 }
 
-func mapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
+func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 
 	//1-marketing segments
 	marketingSegments := make(map[string]DatedMarketingSegment)
@@ -48,35 +71,24 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 		paxSegment[segment.PaxSegmentID] = segment.DatedMarketingSegmentRefId
 	}
 
-	var offers []FlightOffer
+	var offers []domain.FlightOffer
 
 	for _, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
 		if len(offer.OfferItem) == 0 {
 			continue
 		}
 
-		var journeys []FlightJourney
+		var journeys []domain.FlightJourney
 
 		for _, journey := range offer.JourneyOverview.JourneyPriceClass {
 
-			var segments []FlightSegment
+			var segments []domain.FlightSegment
 
 			jou := paxJourney[journey.PaxJourneyRefID]
 
-			// for _, segment := range jou.PaxSegmentRefID {
-			// 	segments = append(segments, FlightSegment{
-			// 		CarrierCode:   marketingSegments[paxSegment[segment]].CarrierDesigCode,
-			// 		FlightNumber:  marketingSegments[paxSegment[segment]].MarketingCarrierFlightNumberText,
-			// 		Origin:        marketingSegments[paxSegment[segment]].Dep.IATALocationCode,
-			// 		Destination:   marketingSegments[paxSegment[segment]].Arrival.IATALocationCode,
-			// 		DepartureTime: marketingSegments[paxSegment[segment]].Dep.AircraftScheduledDateTime,
-			// 		ArrivalTime:   marketingSegments[paxSegment[segment]].Arrival.AircraftScheduledDateTime,
-			// 	})
-			// }
-
 			for _, segment := range jou.PaxSegmentRefID {
 				seg := marketingSegments[paxSegment[segment]]
-				segments = append(segments, FlightSegment{
+				segments = append(segments, domain.FlightSegment{
 					CarrierCode:   seg.CarrierDesigCode,
 					FlightNumber:  seg.MarketingCarrierFlightNumberText,
 					Origin:        seg.Dep.IATALocationCode,
@@ -86,7 +98,7 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 				})
 			}
 
-			journeys = append(journeys, FlightJourney{
+			journeys = append(journeys, domain.FlightJourney{
 				Duration:  jou.Duration,
 				CabinName: priceClass[journey.PriceClassRefID].CabinType.CabinTypeName,
 				FareBrand: priceClass[journey.PriceClassRefID].Name,
@@ -94,13 +106,13 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []FlightOffer {
 			})
 		}
 
-		flightOffer := FlightOffer{
+		flightOffer := domain.FlightOffer{
 			OfferID:    offer.OfferID,
 			TotalPrice: offer.OfferItem[0].Price.TotalAmount.Text,
 			Currency:   offer.OfferItem[0].Price.EquivAmount.CurCode,
 			Expiration: offer.OfferExpirationTimeLimitDateTime,
 			Journeys:   journeys,
-			offerItem:  offer.OfferItem[0].OfferItemID,
+			OfferItem:  offer.OfferItem[0].OfferItemID,
 		}
 		offers = append(offers, flightOffer)
 	}

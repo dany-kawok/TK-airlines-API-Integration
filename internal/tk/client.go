@@ -2,6 +2,7 @@ package tk
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
@@ -10,24 +11,30 @@ import (
 	"net/url"
 	"strings"
 	"time"
+	"tk-api-first-glance/internal/domain"
+
+	"github.com/google/uuid"
 )
 
 type TKConfig struct {
-	BaseUrl      string `env:"tk_base_url"`
-	TokenUrl     string `env:"tk_token_url"`
-	ClientId     string `env:"tk_client_id"`
-	ClientSecret string `env:"tk_client_secret"`
+	BaseUrl       string `env:"tk_base_url"`
+	TokenUrl      string `env:"tk_token_url"`
+	ClientId      string `env:"tk_client_id"`
+	ClientSecret  string `env:"tk_client_secret"`
+	CorrelationID string `env:"tk_correlationID"`
 }
 
 type Client struct {
-	config     TKConfig
-	httpClient *http.Client
+	config        TKConfig
+	httpClient    *http.Client
+	CorrelationID string
 }
 
 func NewClient(config TKConfig) *Client {
 	return &Client{
-		config:     config,
-		httpClient: &http.Client{Timeout: 30 * time.Second},
+		config:        config,
+		httpClient:    &http.Client{Timeout: 30 * time.Second},
+		CorrelationID: config.CorrelationID,
 	}
 }
 
@@ -43,7 +50,7 @@ func (r RouteMap) IsValid(origin, destination string) bool {
 	return r[RouteKey{Origin: origin, Destination: destination}]
 }
 
-func (c *Client) AirShopping(correlationID, trxID string, request ShoppingRequest) ([]FlightOffer, error) {
+func (c *Client) AirShopping(ctx context.Context, correlationID, trxID string, request ShoppingRequest) ([]domain.FlightOffer, error) {
 
 	reqPayload := NewAirlineShoppingRQ(correlationID, trxID, request)
 	xmlBytes, err := xml.Marshal(reqPayload)
@@ -51,7 +58,7 @@ func (c *Client) AirShopping(correlationID, trxID string, request ShoppingReques
 		return nil, fmt.Errorf("marshal request: %w", err)
 	}
 
-	httpReq, err := http.NewRequest(http.MethodPost, c.config.BaseUrl+"/shop", bytes.NewBuffer(xmlBytes))
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.config.BaseUrl+"/shop", bytes.NewBuffer(xmlBytes))
 
 	if err != nil {
 		return nil, fmt.Errorf("create request: %w", err)
@@ -190,4 +197,19 @@ func (c *Client) getToken() (string, error) {
 	}
 
 	return result.AccessToken, nil
+}
+
+func (c *Client) Search(ctx context.Context, req domain.SearchRequest) ([]domain.FlightOffer, error) {
+
+	request, err := mapAirShoppingRQ(req)
+	if err != nil {
+		return nil, fmt.Errorf("map request: %w", err)
+	}
+
+	trxID := uuid.NewString()
+	offers, err := c.AirShopping(ctx, c.CorrelationID, trxID, request)
+	if err != nil {
+		return nil, fmt.Errorf("AirShopping error: %w", err)
+	}
+	return offers, nil
 }

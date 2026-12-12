@@ -7,49 +7,6 @@ import (
 	"time"
 )
 
-type FlightOffer struct {
-	OfferID    string
-	TotalPrice string
-	Currency   string
-	Expiration string
-	Journeys   []FlightJourney
-	OfferItem  string
-}
-
-type FlightJourney struct {
-	Duration  string
-	CabinName string
-	FareBrand string
-	Segments  []FlightSegment
-}
-type FlightSegment struct {
-	CarrierCode   string
-	FlightNumber  string
-	Origin        string
-	Destination   string
-	DepartureTime string
-	ArrivalTime   string
-}
-
-type PassengerType string
-
-const (
-	ADT PassengerType = "ADT"
-	CHD PassengerType = "CHD"
-	INF PassengerType = "INF"
-)
-
-type CabinType string
-
-const (
-	Economy         CabinType = "Economy"
-	Business        CabinType = "Business"
-	First           CabinType = "First"
-	EconomyPremium  CabinType = "EconomyPremium"
-	BusinessPremium CabinType = "BusinessPremium"
-	FirstPremium    CabinType = "FirstPremium"
-)
-
 type SearchRequest struct {
 	Itineraries []Itinerary `json:"itineraries"`
 	Passengers  []Passenger `json:"passengers"`
@@ -106,7 +63,7 @@ func (r SearchRequest) Validate() error {
 		prevDate = travelDate
 
 		switch itin.CabinType {
-		case Economy, Business, First, EconomyPremium, BusinessPremium, FirstPremium:
+		case Economy, Business, First:
 			// valid
 		default:
 			return fmt.Errorf("itinerary[%d]: invalid cabin type %q", i, itin.CabinType)

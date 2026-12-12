@@ -13,54 +13,16 @@ type IATAAirShoppingRS struct {
 		Ns3       string `xml:"ns3,attr"`
 		DataLists struct {
 			BaggageAllowanceList struct {
-				BaggageAllowance []struct {
-					ApplicablePartyText string `xml:"ApplicablePartyText"`
-					BaggageAllowanceID  string `xml:"BaggageAllowanceID"`
-					PieceAllowance      struct {
-						TotalQty string `xml:"TotalQty"`
-					} `xml:"PieceAllowance"`
-					TypeCode        string `xml:"TypeCode"`
-					WeightAllowance struct {
-						MaximumWeightMeasure      string `xml:"MaximumWeightMeasure"`
-						TotalMaximumWeightMeasure string `xml:"TotalMaximumWeightMeasure"`
-						WeightUnitOfMeasurement   string `xml:"WeightUnitOfMeasurement"`
-					} `xml:"WeightAllowance"`
-				} `xml:"BaggageAllowance"`
+				BaggageAllowance []BaggageAllowance `xml:"BaggageAllowance"`
 			} `xml:"BaggageAllowanceList"`
 			DatedMarketingSegmentList struct {
 				DatedMarketingSegment []DatedMarketingSegment `xml:"DatedMarketingSegment"`
 			} `xml:"DatedMarketingSegmentList"`
 			DatedOperatingLegList struct {
-				DatedOperatingLeg []struct {
-					Arrival struct {
-						AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
-						IATALocationCode          string `xml:"IATA_LocationCode"`
-						StationName               string `xml:"StationName"`
-					} `xml:"Arrival"`
-					CarrierAircraftType struct {
-						CarrierAircraftTypeCode string `xml:"CarrierAircraftTypeCode"`
-						CarrierAircraftTypeName string `xml:"CarrierAircraftTypeName"`
-					} `xml:"CarrierAircraftType"`
-					DatedOperatingLegID string `xml:"DatedOperatingLegID"`
-					Dep                 struct {
-						AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
-						IATALocationCode          string `xml:"IATA_LocationCode"`
-						StationName               string `xml:"StationName"`
-					} `xml:"Dep"`
-					IATAAircraftType struct {
-						IATAAircraftTypeCode string `xml:"IATA_AircraftTypeCode"`
-					} `xml:"IATA_AircraftType"`
-				} `xml:"DatedOperatingLeg"`
+				DatedOperatingLeg []DatedOperatingLeg `xml:"DatedOperatingLeg"`
 			} `xml:"DatedOperatingLegList"`
 			DatedOperatingSegmentList struct {
-				DatedOperatingSegment []struct {
-					CarrierDesigCode                 string   `xml:"CarrierDesigCode"`
-					CarrierName                      string   `xml:"CarrierName"`
-					DatedOperatingLegRefID           []string `xml:"DatedOperatingLegRefID"`
-					DatedOperatingSegmentId          string   `xml:"DatedOperatingSegmentId"`
-					Duration                         string   `xml:"Duration"`
-					OperatingCarrierFlightNumberText string   `xml:"OperatingCarrierFlightNumberText"`
-				} `xml:"DatedOperatingSegment"`
+				DatedOperatingSegment []DatedOperatingSegment `xml:"DatedOperatingSegment"`
 			} `xml:"DatedOperatingSegmentList"`
 			OriginDestList struct {
 				OriginDest []struct {
@@ -86,17 +48,7 @@ type IATAAirShoppingRS struct {
 				} `xml:"PaxSegment"`
 			} `xml:"PaxSegmentList"`
 			PenaltyList struct {
-				Penalty []struct {
-					DescText  string `xml:"DescText"`
-					PenaltyID string `xml:"PenaltyID"`
-					Price     struct {
-						TotalAmount struct {
-							Text    string `xml:",chardata"`
-							CurCode string `xml:"CurCode,attr"`
-						} `xml:"TotalAmount"`
-					} `xml:"Price"`
-					TypeCode string `xml:"TypeCode"`
-				} `xml:"Penalty"`
+				Penalty []Penalty `xml:"Penalty"`
 			} `xml:"PenaltyList"`
 			PriceClassList struct {
 				PriceClass []PriceClass `xml:"PriceClass"`
@@ -278,6 +230,7 @@ type DatedMarketingSegment struct {
 		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
 		IATALocationCode          string `xml:"IATA_LocationCode"`
 		StationName               string `xml:"StationName"`
+		TerminalName              string `xml:"TerminalName"`
 	} `xml:"Arrival"`
 	CarrierDesigCode           string `xml:"CarrierDesigCode"`
 	CarrierName                string `xml:"CarrierName"`
@@ -287,6 +240,7 @@ type DatedMarketingSegment struct {
 		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
 		IATALocationCode          string `xml:"IATA_LocationCode"`
 		StationName               string `xml:"StationName"`
+		TerminalName              string `xml:"TerminalName"`
 	} `xml:"Dep"`
 	MarketingCarrierFlightNumberText string `xml:"MarketingCarrierFlightNumberText"`
 }
@@ -306,4 +260,60 @@ type PriceClass struct {
 	FareBasisCode string `xml:"FareBasisCode"`
 	Name          string `xml:"Name"`
 	PriceClassID  string `xml:"PriceClassID"`
+}
+
+type BaggageAllowance struct {
+	ApplicablePartyText string `xml:"ApplicablePartyText"`
+	BaggageAllowanceID  string `xml:"BaggageAllowanceID"`
+	PieceAllowance      struct {
+		TotalQty string `xml:"TotalQty"`
+	} `xml:"PieceAllowance"`
+	TypeCode        string `xml:"TypeCode"`
+	WeightAllowance struct {
+		MaximumWeightMeasure      string `xml:"MaximumWeightMeasure"`
+		TotalMaximumWeightMeasure string `xml:"TotalMaximumWeightMeasure"`
+		WeightUnitOfMeasurement   string `xml:"WeightUnitOfMeasurement"`
+	} `xml:"WeightAllowance"`
+}
+
+type Penalty struct {
+	DescText  string `xml:"DescText"`
+	PenaltyID string `xml:"PenaltyID"`
+	Price     struct {
+		TotalAmount struct {
+			Text    string `xml:",chardata"`
+			CurCode string `xml:"CurCode,attr"`
+		} `xml:"TotalAmount"`
+	} `xml:"Price"`
+	TypeCode string `xml:"TypeCode"`
+}
+
+type DatedOperatingSegment struct {
+	CarrierDesigCode                 string   `xml:"CarrierDesigCode"`
+	CarrierName                      string   `xml:"CarrierName"`
+	DatedOperatingLegRefID           []string `xml:"DatedOperatingLegRefID"`
+	DatedOperatingSegmentId          string   `xml:"DatedOperatingSegmentId"`
+	Duration                         string   `xml:"Duration"`
+	OperatingCarrierFlightNumberText string   `xml:"OperatingCarrierFlightNumberText"`
+}
+
+type DatedOperatingLeg struct {
+	Arrival struct {
+		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
+		IATALocationCode          string `xml:"IATA_LocationCode"`
+		StationName               string `xml:"StationName"`
+	} `xml:"Arrival"`
+	CarrierAircraftType struct {
+		CarrierAircraftTypeCode string `xml:"CarrierAircraftTypeCode"`
+		CarrierAircraftTypeName string `xml:"CarrierAircraftTypeName"`
+	} `xml:"CarrierAircraftType"`
+	DatedOperatingLegID string `xml:"DatedOperatingLegID"`
+	Dep                 struct {
+		AircraftScheduledDateTime string `xml:"AircraftScheduledDateTime"`
+		IATALocationCode          string `xml:"IATA_LocationCode"`
+		StationName               string `xml:"StationName"`
+	} `xml:"Dep"`
+	IATAAircraftType struct {
+		IATAAircraftTypeCode string `xml:"IATA_AircraftTypeCode"`
+	} `xml:"IATA_AircraftType"`
 }

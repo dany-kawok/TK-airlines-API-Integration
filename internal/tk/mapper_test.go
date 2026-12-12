@@ -28,8 +28,8 @@ func TestMapAirShoppingRS(t *testing.T) {
 
 	first := offers[0]
 
-	if first.TotalPrice != "1315.17" {
-		t.Errorf("expected TotalPrice 1315.17, got %s", first.TotalPrice)
+	if first.TotalPrice != 1315.17 {
+		t.Errorf("expected TotalPrice 1315.17, got %f", first.TotalPrice)
 	}
 	if first.Currency != "JOD" {
 		t.Errorf("expected Currency JOD, got %s", first.Currency)

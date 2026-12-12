@@ -330,7 +330,7 @@
                     </PTC_OfferParameters>
                     <PTC_OfferParameters>
                         <PaxRefID>PAX_2</PaxRefID>
-                        <PTC_PricedCode>CHD</PTC_PricedCode>
+                        <PTC_PricedCode>        </PTC_PricedCode>
                         <PTC_RequestedCode>CHD</PTC_RequestedCode>
                     </PTC_OfferParameters>
                     <PTC_OfferParameters>

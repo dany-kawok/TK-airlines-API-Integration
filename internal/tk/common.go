@@ -38,11 +38,11 @@ func defaultDistributionChain() DistributionChain {
 				Ordinal: 1,
 				OrgRole: "Seller",
 				ParticipatingOrg: &ParticipatingOrg{
-					Name:  "TKDirect",
-					OrgID: "251711761",
+					Name:  "SAMA AMMAN",
+					OrgID: "284312325",
 				},
 				SalesAgent:  &SalesAgent{SalesAgentId: "WS"},
-				SalesBranch: &SalesBranch{SalesBranchId: "9RC"},
+				SalesBranch: &SalesBranch{SalesBranchId: "6PO"},
 			},
 			{
 				Ordinal: 2,

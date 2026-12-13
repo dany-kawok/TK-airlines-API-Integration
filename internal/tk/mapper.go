@@ -3,8 +3,10 @@ package tk
 import (
 	"fmt"
 	"log"
+	"sort"
 	"strconv"
 	"strings"
+	"time"
 	"tk-api-first-glance/internal/domain"
 )
 
@@ -100,9 +102,34 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 		penaltiesList[penalty.PenaltyID] = penalty
 	}
 
+	journeyOrderMap := make(map[string]int)
+	for i, journeyOrder := range rs.Response.DataLists.OriginDestList.OriginDest {
+		for _, paxJourneyRefID := range journeyOrder.PaxJourneyRefID {
+			journeyOrderMap[paxJourneyRefID] = i + 1
+		}
+	}
 	var offers []domain.FlightOffer
 
-	for _, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
+	for i, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
+
+		fmt.Println("OFFER:  ", i)
+		fmt.Println("-----------------------------")
+
+		for _, baggageAllowance := range offer.BaggageAssociations {
+			fmt.Println("ooooo:  ", baggageAllowanceList[baggageAllowance.BaggageAllowanceRefID])
+			fmt.Println("-----------------------------")
+			for _, baggagePaxType := range baggageAllowance.PaxRefID {
+				fmt.Println("xxx:  ", passengerTypeList[baggagePaxType])
+				fmt.Println("-----------------------------")
+			}
+			for _, baggageSegment := range baggageAllowance.OfferFlightAssociations.PaxSegmentReferences.PaxSegmentRefID {
+				fmt.Println("xxx:  ", paxSegment[baggageSegment])
+				fmt.Println("-----------------------------")
+			}
+		}
+		fmt.Println("***********************************************************************")
+		fmt.Println("***********************************************************************")
+
 		if len(offer.OfferItem) == 0 {
 			continue
 		}
@@ -110,8 +137,13 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 		rbdMap := make(map[string]string)
 		if len(offer.OfferItem[0].FareDetail) > 0 {
 			for _, fareComponent := range offer.OfferItem[0].FareDetail[0].FareComponent {
-				for _, segID := range fareComponent.PaxSegmentRefID {
-					rbdMap[segID] = fareComponent.RBD.RBDCode
+				codes := strings.Split(fareComponent.RBD.RBDCode, ",")
+				for i, segID := range fareComponent.PaxSegmentRefID {
+					if i < len(codes) {
+						rbdMap[segID] = strings.TrimSpace(codes[i])
+					} else if len(codes) > 0 {
+						rbdMap[segID] = strings.TrimSpace(codes[0])
+					}
 				}
 			}
 		}
@@ -193,15 +225,29 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 		}
 
 		var journeys []domain.FlightJourney
-
 		for _, journey := range offer.JourneyOverview.JourneyPriceClass {
+			journeyOrder := journeyOrderMap[journey.PaxJourneyRefID]
 
+			stops := 0
 			var segments []domain.FlightSegment
 			jou := paxJourney[journey.PaxJourneyRefID]
-			for _, segment := range jou.PaxSegmentRefID {
+			for i, segment := range jou.PaxSegmentRefID {
+				var layover time.Duration
+				if i < len(jou.PaxSegmentRefID)-1 {
+					arrival, err := time.Parse("2006-01-02T15:04:05", marketingSegments[paxSegment[jou.PaxSegmentRefID[i]]].Arrival.AircraftScheduledDateTime)
+					if err != nil {
+						fmt.Println(fmt.Errorf("arrival error: %w", err))
+					}
+					dep, err := time.Parse("2006-01-02T15:04:05", marketingSegments[paxSegment[jou.PaxSegmentRefID[i+1]]].Dep.AircraftScheduledDateTime)
+					if err != nil {
+						fmt.Println(fmt.Errorf("Depature error: %v", err))
+					}
+					layover = dep.Sub(arrival)
+				}
 				var flightSegmentLegs []domain.FlightLeg
 				var aircraftType domain.AircraftType
 				marketingSeg := marketingSegments[paxSegment[segment]]
+
 				opSeg := operatingSegments[marketingSeg.DatedOperatingSegmentRefId]
 				flightLegsIds := opSeg.DatedOperatingLegRefID
 
@@ -225,6 +271,9 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 							},
 						})
 					}
+					if len(segments) > 0 {
+						stops += len(flightSegmentLegs) - 1
+					}
 				}
 
 				segments = append(segments, domain.FlightSegment{
@@ -240,23 +289,25 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 					ArrivalTime:         marketingSeg.Arrival.AircraftScheduledDateTime,
 					Duration:            opSeg.Duration,
 					AircraftType:        aircraftType,
-					// LayoverDuration: ,
-					Legs:         flightSegmentLegs,
-					BookingClass: rbdMap[segment],
+					LayoverDuration:     formatISODuration(layover),
+					Legs:                flightSegmentLegs,
+					BookingClass:        rbdMap[segment],
 					// Baggage: ,
 				})
 			}
-
+			stops += len(segments) - 1
 			journeys = append(journeys, domain.FlightJourney{
-				// Direction: ,
-				Duration: jou.Duration,
-				//Stops: ,
+				JourneyOrder:  journeyOrder,
+				Duration:      jou.Duration,
+				Stops:         stops,
 				Cabin:         domain.CabinType(priceClass[journey.PriceClassRefID].CabinType.CabinTypeName),
 				FareBrand:     priceClass[journey.PriceClassRefID].Name,
 				FareBasisCode: priceClass[journey.PriceClassRefID].FareBasisCode,
 				Segments:      segments,
 			})
 		}
+
+		sort.Slice(journeys, func(i, j int) bool { return journeys[i].JourneyOrder < journeys[j].JourneyOrder })
 
 		price := offer.OfferItem[0].Price
 

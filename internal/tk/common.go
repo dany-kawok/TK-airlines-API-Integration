@@ -1,5 +1,10 @@
 package tk
 
+import (
+	"strconv"
+	"time"
+)
+
 type DistributionChain struct {
 	DistributionChainLinks []DistributionChainLink `xml:"cns:DistributionChainLink"`
 }
@@ -60,4 +65,24 @@ type NDCError struct {
 	DescText   string `xml:"DescText"`
 	StatusText string `xml:"StatusText"`
 	TypeCode   string `xml:"TypeCode"`
+}
+
+func formatISODuration(d time.Duration) string {
+	totalMinutes := int(d.Minutes())
+	if totalMinutes <= 0 {
+		return ""
+	}
+
+	hours := totalMinutes / 60
+	mins := totalMinutes % 60
+
+	formatted := "PT"
+	if hours > 0 {
+		formatted += strconv.Itoa(hours) + "H"
+	}
+	if mins > 0 {
+		formatted += strconv.Itoa(mins) + "M"
+	}
+
+	return formatted
 }

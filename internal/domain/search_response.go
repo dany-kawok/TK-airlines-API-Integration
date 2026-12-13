@@ -40,7 +40,7 @@ type PenaltyRule struct {
 }
 
 type FlightJourney struct {
-	Direction     string          `json:"direction"` // "OUTBOUND" | "RETURN" | "MULTI"
+	JourneyOrder  int             `json:"journeyOrder"`
 	Duration      string          `json:"duration"`
 	Stops         int             `json:"stops"`
 	Cabin         CabinType       `json:"cabin"`
@@ -72,7 +72,7 @@ type FlightLeg struct {
 	Destination   string       `json:"destination"`
 	DepartureTime string       `json:"departureTime"`
 	ArrivalTime   string       `json:"arrivalTime"`
-	AircraftType  AircraftType `json:"aircraftType:"`
+	AircraftType  AircraftType `json:"aircraftType"`
 }
 
 type AircraftType struct {

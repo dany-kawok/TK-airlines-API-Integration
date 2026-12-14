@@ -26,55 +26,9 @@ func loadConfig() tk.TKConfig {
 
 func main() {
 
-	// var flightProvider domain.FlightProvider = tk.NewClient(loadConfig())
-
-	// ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-
-	// defer cancel()
-
-	// req := domain.SearchRequest{
-	// 	Itineraries: []domain.Itinerary{
-	// 		{
-	// 			CabinType:   domain.Economy,
-	// 			TravelDate:  "2027-05-12",
-	// 			Origin:      "AMM",
-	// 			Destination: "AMS",
-	// 		},
-	// 		{
-	// 			CabinType:   domain.Economy,
-	// 			TravelDate:  "2027-05-30",
-	// 			Origin:      "AMS",
-	// 			Destination: "AMM",
-	// 		},
-	// 	},
-	// 	Passengers: []domain.Passenger{
-	// 		{
-	// 			PassengerType: domain.ADT,
-	// 			Quantity:      3,
-	// 		},
-	// 		{
-	// 			PassengerType: domain.CHD,
-	// 			Quantity:      1,
-	// 		},
-	// 		{
-	// 			PassengerType: domain.INF,
-	// 			Quantity:      2,
-	// 		},
-	// 	},
-	// }
-
-	// offers, err := flightProvider.Search(ctx, req)
-
-	// if err != nil {
-	// 	log.Fatalf("error: %q", err)
-	// }
-	// if len(offers) > 0 {
-	// 	out, _ := json.MarshalIndent(offers[1], "", "  ")
-	// 	fmt.Println(string(out))
-	// }
-
-	//flightProvider := tk.NewClient(loadConfig())
-	flightProvider := tk.NewMockClient("internal/tk/testdata/air_shopping_response.xml")
+	flightProvider := tk.NewClient(loadConfig())
+	// flightProvider := tk.NewMockClient("internal/tk/testdata/air_shopping_response.xml")
+	// flightProvider := tk.NewMockClient("internal/tk/testdata/amm_jfk_amm.xml")
 	handler := api.NewSearchHandler(flightProvider)
 
 	mux := http.NewServeMux()

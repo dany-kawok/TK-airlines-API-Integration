@@ -110,26 +110,61 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 	}
 	var offers []domain.FlightOffer
 
-	for i, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
+	for _, offer := range rs.Response.OffersGroup.CarrierOffers.Offer {
 
-		fmt.Println("OFFER:  ", i)
-		fmt.Println("-----------------------------")
+		type segPaxKey struct {
+			segID   string
+			paxType domain.PassengerType
+		}
 
-		for _, baggageAllowance := range offer.BaggageAssociations {
-			fmt.Println("ooooo:  ", baggageAllowanceList[baggageAllowance.BaggageAllowanceRefID])
-			fmt.Println("-----------------------------")
-			for _, baggagePaxType := range baggageAllowance.PaxRefID {
-				fmt.Println("xxx:  ", passengerTypeList[baggagePaxType])
-				fmt.Println("-----------------------------")
+		baggageAcc := make(map[segPaxKey]domain.SegmentBaggage)
+
+		for _, assoc := range offer.BaggageAssociations {
+			bagItem, ok := baggageAllowanceList[assoc.BaggageAllowanceRefID]
+			if !ok {
+				continue
 			}
-			for _, baggageSegment := range baggageAllowance.OfferFlightAssociations.PaxSegmentReferences.PaxSegmentRefID {
-				fmt.Println("xxx:  ", paxSegment[baggageSegment])
-				fmt.Println("-----------------------------")
+
+			var spec domain.BaggageSpec
+			spec.Concept = domain.BaggageConceptWeight
+			spec.MaxWeightPerPiece, _ = strconv.ParseFloat(bagItem.WeightAllowance.MaximumWeightMeasure, 64)
+			spec.TotalWeight, _ = strconv.ParseFloat(bagItem.WeightAllowance.TotalMaximumWeightMeasure, 64)
+			spec.Unit = bagItem.WeightAllowance.WeightUnitOfMeasurement
+
+			if bagItem.PieceAllowance.TotalQty != "" {
+				spec.Concept = domain.BaggageConceptPiece
+				spec.Pieces, _ = strconv.Atoi(bagItem.PieceAllowance.TotalQty)
+			}
+
+			for _, segID := range assoc.OfferFlightAssociations.PaxSegmentReferences.PaxSegmentRefID {
+				for _, paxRefID := range assoc.PaxRefID {
+					paxType, exists := passengerTypeList[paxRefID]
+					if !exists {
+						continue
+					}
+
+					key := segPaxKey{segID: segID, paxType: paxType}
+					entry := baggageAcc[key]
+
+					entry.PassengerType = paxType
+
+					switch bagItem.TypeCode {
+					case "Checked":
+						entry.Checked = spec
+					case "CarryOn":
+						entry.CarryOn = spec
+					}
+
+					baggageAcc[key] = entry
+				}
 			}
 		}
-		fmt.Println("***********************************************************************")
-		fmt.Println("***********************************************************************")
 
+		// 3. Group by segID so the segment loop can do a simple O(1) lookup
+		segmentBaggageMap := make(map[string][]domain.SegmentBaggage)
+		for key, segBag := range baggageAcc {
+			segmentBaggageMap[key.segID] = append(segmentBaggageMap[key.segID], segBag)
+		}
 		if len(offer.OfferItem) == 0 {
 			continue
 		}
@@ -292,7 +327,7 @@ func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 					LayoverDuration:     formatISODuration(layover),
 					Legs:                flightSegmentLegs,
 					BookingClass:        rbdMap[segment],
-					// Baggage: ,
+					Baggage:             segmentBaggageMap[segment],
 				})
 			}
 			stops += len(segments) - 1

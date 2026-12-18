@@ -57,10 +57,6 @@ type OriginDepCriteria struct {
 type PaxList struct {
 	Pax []Pax `xml:"cns:Pax"`
 }
-type Pax struct {
-	PaxID string `xml:"cns:PaxID"`
-	PTC   string `xml:"cns:PTC"`
-}
 
 func NewAirlineShoppingRQ(correlationID, trxID string, request ShoppingRequest) IATA_AirShoppingRQ {
 	return IATA_AirShoppingRQ{

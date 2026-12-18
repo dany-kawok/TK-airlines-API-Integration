@@ -56,54 +56,56 @@ func mapAirShoppingRQ(req domain.SearchRequest) (ShoppingRequest, error) {
 
 func mapAirShoppingRS(rs *IATAAirShoppingRS) []domain.FlightOffer {
 
-	//1-marketing segments
-	marketingSegments := make(map[string]DatedMarketingSegment)
-	for _, seg := range rs.Response.DataLists.DatedMarketingSegmentList.DatedMarketingSegment {
+	// 1- marketing segments
+	marketingSegments := make(map[string]DatedMarketingSegment, len(rs.Response.DataLists.DatedMarketingSegmentList))
+	for _, seg := range rs.Response.DataLists.DatedMarketingSegmentList {
 		marketingSegments[seg.DatedMarketingSegmentId] = seg
 	}
-	operatingSegments := make(map[string]DatedOperatingSegment)
-	for _, opSeg := range rs.Response.DataLists.DatedOperatingSegmentList.DatedOperatingSegment {
+
+	operatingSegments := make(map[string]DatedOperatingSegment, len(rs.Response.DataLists.DatedOperatingSegmentList))
+	for _, opSeg := range rs.Response.DataLists.DatedOperatingSegmentList {
 		operatingSegments[opSeg.DatedOperatingSegmentId] = opSeg
 	}
 
-	operatingLegsList := make(map[string]DatedOperatingLeg)
-	for _, opLeg := range rs.Response.DataLists.DatedOperatingLegList.DatedOperatingLeg {
+	operatingLegsList := make(map[string]DatedOperatingLeg, len(rs.Response.DataLists.DatedOperatingLegList))
+	for _, opLeg := range rs.Response.DataLists.DatedOperatingLegList {
 		operatingLegsList[opLeg.DatedOperatingLegID] = opLeg
 	}
 
-	//2- Pax Journey
-	paxJourney := make(map[string]PaxJourney)
-	for _, journey := range rs.Response.DataLists.PaxJourneyList.PaxJourney {
+	// 2- Pax Journey
+	paxJourney := make(map[string]PaxJourney, len(rs.Response.DataLists.PaxJourneyList))
+	for _, journey := range rs.Response.DataLists.PaxJourneyList {
 		paxJourney[journey.PaxJourneyID] = journey
 	}
 
-	//3- Price Class
-	priceClass := make(map[string]PriceClass)
-	for _, price := range rs.Response.DataLists.PriceClassList.PriceClass {
+	// 3- Price Class
+	priceClass := make(map[string]PriceClass, len(rs.Response.DataLists.PriceClassList))
+	for _, price := range rs.Response.DataLists.PriceClassList {
 		priceClass[price.PriceClassID] = price
 	}
-	paxSegment := make(map[string]string)
-	for _, segment := range rs.Response.DataLists.PaxSegmentList.PaxSegment {
+
+	paxSegment := make(map[string]string, len(rs.Response.DataLists.PaxSegmentList))
+	for _, segment := range rs.Response.DataLists.PaxSegmentList {
 		paxSegment[segment.PaxSegmentID] = segment.DatedMarketingSegmentRefId
 	}
 
-	baggageAllowanceList := make(map[string]BaggageAllowance)
-	for _, baggage := range rs.Response.DataLists.BaggageAllowanceList.BaggageAllowance {
+	baggageAllowanceList := make(map[string]BaggageAllowance, len(rs.Response.DataLists.BaggageAllowanceList))
+	for _, baggage := range rs.Response.DataLists.BaggageAllowanceList {
 		baggageAllowanceList[baggage.BaggageAllowanceID] = baggage
 	}
 
-	passengerTypeList := make(map[string]domain.PassengerType)
-	for _, pax := range rs.Response.DataLists.PaxList.Pax {
+	passengerTypeList := make(map[string]domain.PassengerType, len(rs.Response.DataLists.PaxList))
+	for _, pax := range rs.Response.DataLists.PaxList {
 		passengerTypeList[pax.PaxID] = domain.PassengerType(pax.PTC)
 	}
 
-	penaltiesList := make(map[string]Penalty)
-	for _, penalty := range rs.Response.DataLists.PenaltyList.Penalty {
+	penaltiesList := make(map[string]Penalty, len(rs.Response.DataLists.PenaltyList))
+	for _, penalty := range rs.Response.DataLists.PenaltyList {
 		penaltiesList[penalty.PenaltyID] = penalty
 	}
 
-	journeyOrderMap := make(map[string]int)
-	for i, journeyOrder := range rs.Response.DataLists.OriginDestList.OriginDest {
+	journeyOrderMap := make(map[string]int, len(rs.Response.DataLists.OriginDestList))
+	for i, journeyOrder := range rs.Response.DataLists.OriginDestList {
 		for _, paxJourneyRefID := range journeyOrder.PaxJourneyRefID {
 			journeyOrderMap[paxJourneyRefID] = i + 1
 		}

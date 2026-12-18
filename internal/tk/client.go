@@ -213,3 +213,7 @@ func (c *Client) Search(ctx context.Context, req domain.SearchRequest) ([]domain
 	}
 	return offers, nil
 }
+
+func (c *Client) OfferPrice(ctx context.Context, req OfferPriceRQ) (domain.OfferPrice, error) {
+	return domain.OfferPrice{}, nil
+}

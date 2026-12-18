@@ -23,8 +23,13 @@ type Itinerary struct {
 	Destination string    `json:"destination"`
 }
 
+type OfferPriceRQ struct{
+	
+}
+
 type FlightProvider interface {
 	Search(ctx context.Context, req SearchRequest) ([]FlightOffer, error)
+	OfferPrice(ctx context.Context, req OfferPriceRQ) (OfferPrice, error)
 }
 
 func (r SearchRequest) Validate() error {

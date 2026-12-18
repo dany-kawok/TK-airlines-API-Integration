@@ -29,3 +29,17 @@ func (mc *MockClient) Search(ctx context.Context, req domain.SearchRequest) ([]d
 
 	return offers, nil
 }
+func (mc *MockClient) OfferPrice(ctx context.Context, req domain.OfferPriceRQ) (domain.OfferPrice, error) {
+
+	fmt.Println("mock offerPrice handle")
+	file, err := os.ReadFile(mc.xmlPath)
+
+	if err != nil {
+		return domain.OfferPrice{}, fmt.Errorf("mock error %v", err)
+	}
+	var res IATAOfferPriceRS
+	xml.Unmarshal(file, &res)
+	offerPrice := mapOfferPriceRS(&res)
+
+	return offerPrice, nil
+}

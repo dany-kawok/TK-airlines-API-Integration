@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns2:IATA_OfferPriceRS xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes" xmlns:ns2="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+    <ns2:Response xmlns:ns0="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes" xmlns:ns3="http://www.w3.org/2000/09/xmldsig#">
+        <DataLists>
+            <BaggageAllowanceList>
+                <BaggageAllowance>
+                    <ApplicablePartyText>Party</ApplicablePartyText>
+                    <BaggageAllowanceID>CAB1</BaggageAllowanceID>
+                    <PieceAllowance>
+                        <TotalQty>1</TotalQty>
+                    </PieceAllowance>
+                    <TypeCode>CarryOn</TypeCode>
+                    <WeightAllowance>
+                        <MaximumWeightMeasure>8</MaximumWeightMeasure>
+                        <TotalMaximumWeightMeasure>8</TotalMaximumWeightMeasure>
+                        <WeightUnitOfMeasurement>KGM</WeightUnitOfMeasurement>
+                    </WeightAllowance>
+                </BaggageAllowance>
+                <BaggageAllowance>
+                    <ApplicablePartyText>Party</ApplicablePartyText>
+                    <BaggageAllowanceID>FBA1</BaggageAllowanceID>
+                    <PieceAllowance>
+                        <TotalQty>1</TotalQty>
+                    </PieceAllowance>
+                    <TypeCode>Checked</TypeCode>
+                    <WeightAllowance>
+                        <MaximumWeightMeasure>23</MaximumWeightMeasure>
+                        <TotalMaximumWeightMeasure>23</TotalMaximumWeightMeasure>
+                        <WeightUnitOfMeasurement>KGM</WeightUnitOfMeasurement>
+                    </WeightAllowance>
+                </BaggageAllowance>
+            </BaggageAllowanceList>
+            <DatedMarketingSegmentList>
+                <DatedMarketingSegment>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-20T13:50:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Arrival>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedMarketingSegmentId>SEG_M_1</DatedMarketingSegmentId>
+                    <DatedOperatingSegmentRefId>SEG_O_1</DatedOperatingSegmentRefId>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-20T11:05:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>AMM</IATA_LocationCode>
+                        <StationName>Queen Alia</StationName>
+                    </Dep>
+                    <MarketingCarrierFlightNumberText>817</MarketingCarrierFlightNumberText>
+                </DatedMarketingSegment>
+                <DatedMarketingSegment>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-20T17:15:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>BCN</IATA_LocationCode>
+                        <StationName>Josep Tarradellas Barcelona</StationName>
+                        <TerminalName>1</TerminalName>
+                    </Arrival>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedMarketingSegmentId>SEG_M_2</DatedMarketingSegmentId>
+                    <DatedOperatingSegmentRefId>SEG_O_2</DatedOperatingSegmentRefId>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-20T15:30:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Dep>
+                    <MarketingCarrierFlightNumberText>1855</MarketingCarrierFlightNumberText>
+                </DatedMarketingSegment>
+                <DatedMarketingSegment>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-30T23:55:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Arrival>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedMarketingSegmentId>SEG_M_3</DatedMarketingSegmentId>
+                    <DatedOperatingSegmentRefId>SEG_O_3</DatedOperatingSegmentRefId>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-30T18:30:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>BCN</IATA_LocationCode>
+                        <StationName>Josep Tarradellas Barcelona</StationName>
+                        <TerminalName>1</TerminalName>
+                    </Dep>
+                    <MarketingCarrierFlightNumberText>1856</MarketingCarrierFlightNumberText>
+                </DatedMarketingSegment>
+                <DatedMarketingSegment>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-31T04:40:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>AMM</IATA_LocationCode>
+                        <StationName>Queen Alia</StationName>
+                    </Arrival>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedMarketingSegmentId>SEG_M_4</DatedMarketingSegmentId>
+                    <DatedOperatingSegmentRefId>SEG_O_4</DatedOperatingSegmentRefId>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-31T02:10:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Dep>
+                    <MarketingCarrierFlightNumberText>814</MarketingCarrierFlightNumberText>
+                </DatedMarketingSegment>
+            </DatedMarketingSegmentList>
+            <DatedOperatingLegList>
+                <DatedOperatingLeg>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-20T13:50:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Arrival>
+                    <CarrierAircraftType>
+                        <CarrierAircraftTypeCode>7M8</CarrierAircraftTypeCode>
+                        <CarrierAircraftTypeName>Boeing 737 Max 8</CarrierAircraftTypeName>
+                    </CarrierAircraftType>
+                    <DatedOperatingLegID>LEG_1</DatedOperatingLegID>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-20T11:05:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>AMM</IATA_LocationCode>
+                        <StationName>Queen Alia</StationName>
+                    </Dep>
+                    <IATA_AircraftType>
+                        <IATA_AircraftTypeCode>7M8</IATA_AircraftTypeCode>
+                    </IATA_AircraftType>
+                </DatedOperatingLeg>
+                <DatedOperatingLeg>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-20T17:15:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>BCN</IATA_LocationCode>
+                        <StationName>Josep Tarradellas Barcelona</StationName>
+                        <TerminalName>1</TerminalName>
+                    </Arrival>
+                    <CarrierAircraftType>
+                        <CarrierAircraftTypeCode>32Q</CarrierAircraftTypeCode>
+                        <CarrierAircraftTypeName>Airbus A321neo</CarrierAircraftTypeName>
+                    </CarrierAircraftType>
+                    <DatedOperatingLegID>LEG_2</DatedOperatingLegID>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-20T15:30:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Dep>
+                    <IATA_AircraftType>
+                        <IATA_AircraftTypeCode>32Q</IATA_AircraftTypeCode>
+                    </IATA_AircraftType>
+                </DatedOperatingLeg>
+                <DatedOperatingLeg>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-30T23:55:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Arrival>
+                    <CarrierAircraftType>
+                        <CarrierAircraftTypeCode>333</CarrierAircraftTypeCode>
+                        <CarrierAircraftTypeName>Airbus A330-300</CarrierAircraftTypeName>
+                    </CarrierAircraftType>
+                    <DatedOperatingLegID>LEG_3</DatedOperatingLegID>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-30T18:30:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>BCN</IATA_LocationCode>
+                        <StationName>Josep Tarradellas Barcelona</StationName>
+                        <TerminalName>1</TerminalName>
+                    </Dep>
+                    <IATA_AircraftType>
+                        <IATA_AircraftTypeCode>333</IATA_AircraftTypeCode>
+                    </IATA_AircraftType>
+                </DatedOperatingLeg>
+                <DatedOperatingLeg>
+                    <Arrival>
+                        <AircraftScheduledDateTime>2027-01-31T04:40:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>AMM</IATA_LocationCode>
+                        <StationName>Queen Alia</StationName>
+                    </Arrival>
+                    <CarrierAircraftType>
+                        <CarrierAircraftTypeCode>32B</CarrierAircraftTypeCode>
+                        <CarrierAircraftTypeName>Airbus A321 (Sharklets)</CarrierAircraftTypeName>
+                    </CarrierAircraftType>
+                    <DatedOperatingLegID>LEG_4</DatedOperatingLegID>
+                    <Dep>
+                        <AircraftScheduledDateTime>2027-01-31T02:10:00</AircraftScheduledDateTime>
+                        <IATA_LocationCode>IST</IATA_LocationCode>
+                        <StationName>Istanbul Airport</StationName>
+                    </Dep>
+                    <IATA_AircraftType>
+                        <IATA_AircraftTypeCode>32B</IATA_AircraftTypeCode>
+                    </IATA_AircraftType>
+                </DatedOperatingLeg>
+            </DatedOperatingLegList>
+            <DatedOperatingSegmentList>
+                <DatedOperatingSegment>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedOperatingLegRefID>LEG_1</DatedOperatingLegRefID>
+                    <DatedOperatingSegmentId>SEG_O_1</DatedOperatingSegmentId>
+                    <Duration>PT2H45M</Duration>
+                    <OperatingCarrierFlightNumberText>817</OperatingCarrierFlightNumberText>
+                </DatedOperatingSegment>
+                <DatedOperatingSegment>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedOperatingLegRefID>LEG_2</DatedOperatingLegRefID>
+                    <DatedOperatingSegmentId>SEG_O_2</DatedOperatingSegmentId>
+                    <Duration>PT3H45M</Duration>
+                    <OperatingCarrierFlightNumberText>1855</OperatingCarrierFlightNumberText>
+                </DatedOperatingSegment>
+                <DatedOperatingSegment>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedOperatingLegRefID>LEG_3</DatedOperatingLegRefID>
+                    <DatedOperatingSegmentId>SEG_O_3</DatedOperatingSegmentId>
+                    <Duration>PT3H25M</Duration>
+                    <OperatingCarrierFlightNumberText>1856</OperatingCarrierFlightNumberText>
+                </DatedOperatingSegment>
+                <DatedOperatingSegment>
+                    <CarrierDesigCode>TK</CarrierDesigCode>
+                    <CarrierName>Turkish Airlines</CarrierName>
+                    <DatedOperatingLegRefID>LEG_4</DatedOperatingLegRefID>
+                    <DatedOperatingSegmentId>SEG_O_4</DatedOperatingSegmentId>
+                    <Duration>PT2H30M</Duration>
+                    <OperatingCarrierFlightNumberText>814</OperatingCarrierFlightNumberText>
+                </DatedOperatingSegment>
+            </DatedOperatingSegmentList>
+            <OriginDestList>
+                <OriginDest>
+                    <DestCode>BCN</DestCode>
+                    <OriginCode>AMM</OriginCode>
+                    <OriginDestID>AMMBCN0</OriginDestID>
+                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                </OriginDest>
+                <OriginDest>
+                    <DestCode>AMM</DestCode>
+                    <OriginCode>BCN</OriginCode>
+                    <OriginDestID>BCNAMM1</OriginDestID>
+                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                </OriginDest>
+            </OriginDestList>
+            <PaxJourneyList>
+                <PaxJourney>
+                    <PaxJourneyID>PJ_0_F_0</PaxJourneyID>
+                    <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                    <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                </PaxJourney>
+                <PaxJourney>
+                    <PaxJourneyID>PJ_1_F_1</PaxJourneyID>
+                    <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                    <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                </PaxJourney>
+            </PaxJourneyList>
+            <PaxList>
+                <Pax>
+                    <PaxID>PAX_1</PaxID>
+                    <PTC>ADT</PTC>
+                </Pax>
+                <Pax>
+                    <PaxID>PAX_2</PaxID>
+                    <PTC>CHD</PTC>
+                </Pax>
+                <Pax>
+                    <PaxID>PAX_3</PaxID>
+                    <PTC>INF</PTC>
+                </Pax>
+            </PaxList>
+            <PaxSegmentList>
+                <PaxSegment>
+                    <DatedMarketingSegmentRefId>SEG_M_1</DatedMarketingSegmentRefId>
+                    <MarketingCarrierRBD_Code>V</MarketingCarrierRBD_Code>
+                    <PaxSegmentID>SEG_1</PaxSegmentID>
+                </PaxSegment>
+                <PaxSegment>
+                    <DatedMarketingSegmentRefId>SEG_M_2</DatedMarketingSegmentRefId>
+                    <MarketingCarrierRBD_Code>V</MarketingCarrierRBD_Code>
+                    <PaxSegmentID>SEG_2</PaxSegmentID>
+                </PaxSegment>
+                <PaxSegment>
+                    <DatedMarketingSegmentRefId>SEG_M_3</DatedMarketingSegmentRefId>
+                    <MarketingCarrierRBD_Code>V</MarketingCarrierRBD_Code>
+                    <PaxSegmentID>SEG_3</PaxSegmentID>
+                </PaxSegment>
+                <PaxSegment>
+                    <DatedMarketingSegmentRefId>SEG_M_4</DatedMarketingSegmentRefId>
+                    <MarketingCarrierRBD_Code>V</MarketingCarrierRBD_Code>
+                    <PaxSegmentID>SEG_4</PaxSegmentID>
+                </PaxSegment>
+            </PaxSegmentList>
+            <PriceClassList>
+                <PriceClass>
+                    <CabinType>
+                        <CabinTypeCode>3</CabinTypeCode>
+                        <CabinTypeName>ECONOMY</CabinTypeName>
+                    </CabinType>
+                    <Code>CL</Code>
+                    <FareBasisCode>VLSCLR</FareBasisCode>
+                    <Name>Eco Fly</Name>
+                    <PriceClassID>PC_0</PriceClassID>
+                </PriceClass>
+            </PriceClassList>
+            <ServiceDefinitionList>
+                <ServiceDefinition>
+                    <Desc>
+                        <DescText>ONLINE MESSAGE RIGHT</DescText>
+                    </Desc>
+                    <Name>ONLINE MESSAGE RIGHT</Name>
+                    <OwnerCode>TK</OwnerCode>
+                    <RFISC>CNR</RFISC>
+                    <ServiceDefinitionID>SRV8</ServiceDefinitionID>
+                </ServiceDefinition>
+                <ServiceDefinition>
+                    <Desc>
+                        <DescText>CHANGEABLE TICKET</DescText>
+                    </Desc>
+                    <Name>CHANGEABLE TICKET</Name>
+                    <OwnerCode>TK</OwnerCode>
+                    <RFISC>059</RFISC>
+                    <ServiceDefinitionID>SRV6</ServiceDefinitionID>
+                </ServiceDefinition>
+                <ServiceDefinition>
+                    <Desc>
+                        <DescText>MEAL SERVICE</DescText>
+                    </Desc>
+                    <Name>MEAL SERVICE</Name>
+                    <OwnerCode>TK</OwnerCode>
+                    <RFISC>0AK</RFISC>
+                    <ServiceDefinitionID>SRV3</ServiceDefinitionID>
+                </ServiceDefinition>
+                <ServiceDefinition>
+                    <Desc>
+                        <DescText>1 PIECE X 8 KG CABIN BAGGAGE</DescText>
+                    </Desc>
+                    <Name>1 PIECE X 8 KG CABIN BAGGAGE</Name>
+                    <OwnerCode>TK</OwnerCode>
+                    <RFISC>09Q</RFISC>
+                    <ServiceDefinitionID>SRV2</ServiceDefinitionID>
+                </ServiceDefinition>
+            </ServiceDefinitionList>
+        </DataLists>
+        <PaymentFunctions>
+            <PaymentSupportedMethod>
+                <PaymentRedirectionInd>false</PaymentRedirectionInd>
+                <PaymentTypeCode>CA</PaymentTypeCode>
+            </PaymentSupportedMethod>
+        </PaymentFunctions>
+        <PaymentFunctions>
+            <PaymentSupportedMethod>
+                <PaymentRedirectionInd>true</PaymentRedirectionInd>
+                <PaymentTypeCode>CC</PaymentTypeCode>
+            </PaymentSupportedMethod>
+        </PaymentFunctions>
+        <PaymentFunctions>
+            <PaymentSupportedMethod>
+                <PaymentRedirectionInd>true</PaymentRedirectionInd>
+                <PaymentTypeCode>AC</PaymentTypeCode>
+            </PaymentSupportedMethod>
+        </PaymentFunctions>
+        <PricedOffer>
+            <BaggageAssociations>
+                <BaggageAllowanceRefID>FBA1</BaggageAllowanceRefID>
+                <OfferFlightAssociations>
+                    <PaxSegmentReferences>
+                        <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                    </PaxSegmentReferences>
+                </OfferFlightAssociations>
+                <PaxRefID>PAX_2</PaxRefID>
+                <PaxRefID>PAX_3</PaxRefID>
+                <PaxRefID>PAX_1</PaxRefID>
+            </BaggageAssociations>
+            <BaggageAssociations>
+                <BaggageAllowanceRefID>CAB1</BaggageAllowanceRefID>
+                <OfferFlightAssociations>
+                    <PaxSegmentReferences>
+                        <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                    </PaxSegmentReferences>
+                </OfferFlightAssociations>
+                <PaxRefID>PAX_2</PaxRefID>
+                <PaxRefID>PAX_3</PaxRefID>
+                <PaxRefID>PAX_1</PaxRefID>
+            </BaggageAssociations>
+            <JourneyOverview>
+                <JourneyPriceClass>
+                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                    <PriceClassRefID>PC_0</PriceClassRefID>
+                </JourneyPriceClass>
+                <JourneyPriceClass>
+                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                    <PriceClassRefID>PC_0</PriceClassRefID>
+                </JourneyPriceClass>
+            </JourneyOverview>
+            <OfferExpirationTimeLimitDateTime>2026-12-15T00:20:16.449Z</OfferExpirationTimeLimitDateTime>
+            <OfferID>FEB75DBA037DC4602905D0112080DBB09-R0B0F0B1F1</OfferID>
+            <OfferItem>
+                <FareDetail>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">0.00</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">10.60</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">56.49</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">67.09</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">0.00</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">10.60</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">16.60</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">27.20</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <Price>
+                        <EquivAmount CurCode="JOD">21.2</EquivAmount>
+                        <TaxSummary>
+                            <Tax>
+                                <Amount CurCode="JOD">2.32</Amount>
+                                <TaxCode>D9</TaxCode>
+                                <TaxName>CUTE User Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">40.0</Amount>
+                                <TaxCode>HQ</TaxCode>
+                                <TaxName>Embarkation Tax</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">14.17</Amount>
+                                <TaxCode>NH</TaxCode>
+                                <TaxName>Passenger Terminal Usage Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">13.0</Amount>
+                                <TaxCode>JD</TaxCode>
+                                <TaxName>Departure Charge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">0.5</Amount>
+                                <TaxCode>OG</TaxCode>
+                                <TaxName>Aviation Safety and Security Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">3.1</Amount>
+                                <TaxCode>QV</TaxCode>
+                                <TaxName>Security Tax</TaxName>
+                            </Tax>
+                            <TotalTaxAmount CurCode="JOD">73.09</TotalTaxAmount>
+                        </TaxSummary>
+                        <TotalAmount CurCode="JOD">94.29</TotalAmount>
+                    </Price>
+                </FareDetail>
+                <FareDetail>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">212.70</Amount>
+                            </Fee>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">106.00</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">168.64</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">274.64</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">212.70</Amount>
+                            </Fee>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">106.00</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">128.75</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">234.75</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <Price>
+                        <EquivAmount CurCode="JOD">212.0</EquivAmount>
+                        <TaxSummary>
+                            <Tax>
+                                <Amount CurCode="JOD">210.0</Amount>
+                                <TaxCode>YR</TaxCode>
+                                <TaxName>Fuel surcharge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">2.32</Amount>
+                                <TaxCode>D9</TaxCode>
+                                <TaxName>CUTE User Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">40.0</Amount>
+                                <TaxCode>HQ</TaxCode>
+                                <TaxName>Embarkation Tax</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">14.17</Amount>
+                                <TaxCode>NH</TaxCode>
+                                <TaxName>Passenger Terminal Usage Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">1.75</Amount>
+                                <TaxCode>O7</TaxCode>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">1.75</Amount>
+                                <TaxCode>O7</TaxCode>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">3.1</Amount>
+                                <TaxCode>M6</TaxCode>
+                                <TaxName>International Flights Security Charge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">7.7</Amount>
+                                <TaxCode>TR</TaxCode>
+                                <TaxName>Airport Service Charge - International</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">13.0</Amount>
+                                <TaxCode>JD</TaxCode>
+                                <TaxName>Departure Charge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">0.5</Amount>
+                                <TaxCode>OG</TaxCode>
+                                <TaxName>Aviation Safety and Security Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">3.1</Amount>
+                                <TaxCode>QV</TaxCode>
+                                <TaxName>Security Tax</TaxName>
+                            </Tax>
+                            <TotalTaxAmount CurCode="JOD">297.39</TotalTaxAmount>
+                        </TaxSummary>
+                        <TotalAmount CurCode="JOD">509.39</TotalAmount>
+                    </Price>
+                </FareDetail>
+                <FareDetail>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">212.70</Amount>
+                            </Fee>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_1</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_2</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">79.50</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">168.64</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">248.14</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <FareComponent>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </CancelRestrictions>
+                        <CancelRestrictions>
+                            <AllowedModificationInd>false</AllowedModificationInd>
+                            <DescText>Refund: Not allowed</DescText>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </CancelRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue:  Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>Prior To Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">212.70</Amount>
+                            </Fee>
+                            <JourneyStageCode>No Show</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <ChangeRestrictions>
+                            <AllowedModificationInd>true</AllowedModificationInd>
+                            <DescText>Reissue: Allowed with restrictions</DescText>
+                            <Fee>
+                                <Amount CurCode="JOD">70.90</Amount>
+                            </Fee>
+                            <JourneyStageCode>After Departure</JourneyStageCode>
+                        </ChangeRestrictions>
+                        <FareRule>
+                            <Remark>
+                                <RemarkText>{SeatAvailability=9}</RemarkText>
+                            </Remark>
+                        </FareRule>
+                        <NegotiatedCode>70J</NegotiatedCode>
+                        <PaxSegmentRefID>SEG_3</PaxSegmentRefID>
+                        <PaxSegmentRefID>SEG_4</PaxSegmentRefID>
+                        <Price>
+                            <EquivAmount CurCode="JOD">79.50</EquivAmount>
+                            <TaxSummary>
+                                <TotalTaxAmount CurCode="JOD">128.75</TotalTaxAmount>
+                            </TaxSummary>
+                            <TotalAmount CurCode="JOD">208.25</TotalAmount>
+                        </Price>
+                    </FareComponent>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <Price>
+                        <EquivAmount CurCode="JOD">159.0</EquivAmount>
+                        <TaxSummary>
+                            <Tax>
+                                <Amount CurCode="JOD">210.0</Amount>
+                                <TaxCode>YR</TaxCode>
+                                <TaxName>Fuel surcharge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">2.32</Amount>
+                                <TaxCode>D9</TaxCode>
+                                <TaxName>CUTE User Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">40.0</Amount>
+                                <TaxCode>HQ</TaxCode>
+                                <TaxName>Embarkation Tax</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">14.17</Amount>
+                                <TaxCode>NH</TaxCode>
+                                <TaxName>Passenger Terminal Usage Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">1.75</Amount>
+                                <TaxCode>O7</TaxCode>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">1.75</Amount>
+                                <TaxCode>O7</TaxCode>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">3.1</Amount>
+                                <TaxCode>M6</TaxCode>
+                                <TaxName>International Flights Security Charge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">7.7</Amount>
+                                <TaxCode>TR</TaxCode>
+                                <TaxName>Airport Service Charge - International</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">13.0</Amount>
+                                <TaxCode>JD</TaxCode>
+                                <TaxName>Departure Charge</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">0.5</Amount>
+                                <TaxCode>OG</TaxCode>
+                                <TaxName>Aviation Safety and Security Fee</TaxName>
+                            </Tax>
+                            <Tax>
+                                <Amount CurCode="JOD">3.1</Amount>
+                                <TaxCode>QV</TaxCode>
+                                <TaxName>Security Tax</TaxName>
+                            </Tax>
+                            <TotalTaxAmount CurCode="JOD">297.39</TotalTaxAmount>
+                        </TaxSummary>
+                        <TotalAmount CurCode="JOD">456.39</TotalAmount>
+                    </Price>
+                </FareDetail>
+                <MandatoryInd>true</MandatoryInd>
+                <OfferItemID>FEB75DBA037DC4602905D0112080DBB09-R0B0F0B1F1-1</OfferItemID>
+                <Price>
+                    <EquivAmount CurCode="JOD">392.2</EquivAmount>
+                    <TaxSummary>
+                        <TotalTaxAmount CurCode="JOD">667.87</TotalTaxAmount>
+                    </TaxSummary>
+                    <TotalAmount CurCode="JOD">1060.07</TotalAmount>
+                </Price>
+                <Service>
+                    <OfferServiceAssociation>
+                        <PaxJourneyRef>
+                            <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                            <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                        </PaxJourneyRef>
+                    </OfferServiceAssociation>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <ServiceID>SVC_1</ServiceID>
+                </Service>
+                <Service>
+                    <OfferServiceAssociation>
+                        <ServiceDefinitionRef>
+                            <OfferFlightAssociations>
+                                <PaxJourneyRef>
+                                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                                </PaxJourneyRef>
+                            </OfferFlightAssociations>
+                            <ServiceDefinitionRefID>SRV2</ServiceDefinitionRefID>
+                        </ServiceDefinitionRef>
+                    </OfferServiceAssociation>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <ServiceID>SVC_3</ServiceID>
+                </Service>
+                <Service>
+                    <OfferServiceAssociation>
+                        <ServiceDefinitionRef>
+                            <OfferFlightAssociations>
+                                <PaxJourneyRef>
+                                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                                </PaxJourneyRef>
+                            </OfferFlightAssociations>
+                            <ServiceDefinitionRefID>SRV3</ServiceDefinitionRefID>
+                        </ServiceDefinitionRef>
+                    </OfferServiceAssociation>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <ServiceID>SVC_4</ServiceID>
+                </Service>
+                <Service>
+                    <OfferServiceAssociation>
+                        <ServiceDefinitionRef>
+                            <OfferFlightAssociations>
+                                <PaxJourneyRef>
+                                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                                </PaxJourneyRef>
+                            </OfferFlightAssociations>
+                            <ServiceDefinitionRefID>SRV8</ServiceDefinitionRefID>
+                        </ServiceDefinitionRef>
+                    </OfferServiceAssociation>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <ServiceID>SVC_5</ServiceID>
+                </Service>
+                <Service>
+                    <OfferServiceAssociation>
+                        <ServiceDefinitionRef>
+                            <OfferFlightAssociations>
+                                <PaxJourneyRef>
+                                    <PaxJourneyRefID>PJ_1_F_1</PaxJourneyRefID>
+                                    <PaxJourneyRefID>PJ_0_F_0</PaxJourneyRefID>
+                                </PaxJourneyRef>
+                            </OfferFlightAssociations>
+                            <ServiceDefinitionRefID>SRV6</ServiceDefinitionRefID>
+                        </ServiceDefinitionRef>
+                    </OfferServiceAssociation>
+                    <PaxRefID>PAX_2</PaxRefID>
+                    <PaxRefID>PAX_3</PaxRefID>
+                    <PaxRefID>PAX_1</PaxRefID>
+                    <ServiceID>SVC_6</ServiceID>
+                </Service>
+            </OfferItem>
+            <OwnerCode>TK</OwnerCode>
+        </PricedOffer>
+    </ns2:Response>
+    <ns2:PayloadAttributes xmlns:ns0="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes" xmlns:ns3="http://www.w3.org/2000/09/xmldsig#">
+        <CorrelationID>ndcapitestagency</CorrelationID>
+        <PrimaryLangID>EN</PrimaryLangID>
+        <Timestamp>2026-12-14T23:50:12.818Z</Timestamp>
+        <TrxID>bb825a90-3e96-4b9d-8480-96340e0a957b</TrxID>
+        <VersionNumber>21.36</VersionNumber>
+    </ns2:PayloadAttributes>
+</ns2:IATA_OfferPriceRS>

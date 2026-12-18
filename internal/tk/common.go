@@ -5,6 +5,8 @@ import (
 	"time"
 )
 
+// --- Request envelope structs (cns: prefixed for marshaling) ---
+
 type DistributionChain struct {
 	DistributionChainLinks []DistributionChainLink `xml:"cns:DistributionChainLink"`
 }
@@ -25,6 +27,7 @@ type ParticipatingOrg struct {
 type SalesAgent struct {
 	SalesAgentId string `xml:"cns:SalesAgentID"`
 }
+
 type SalesBranch struct {
 	SalesBranchId string `xml:"cns:SalesBranchID"`
 }
@@ -32,6 +35,7 @@ type SalesBranch struct {
 type PayloadAttributes struct {
 	CorrelationID string `xml:"cns:CorrelationID,omitempty"`
 	TrxID         string `xml:"cns:TrxID,omitempty"`
+	Timestamp     string `xml:"cns:Timestamp,omitempty"`
 	PrimaryLangID string `xml:"cns:PrimaryLangID,omitempty"`
 	VersionNumber string `xml:"cns:VersionNumber,omitempty"`
 }
@@ -60,12 +64,47 @@ func defaultDistributionChain() DistributionChain {
 	}
 }
 
+// --- Response envelope structs (no cns: prefix for unmarshaling) ---
+
+type ResponseDistributionChain struct {
+	Ns0                   string                          `xml:"ns0,attr"`
+	Ns3                   string                          `xml:"ns3,attr"`
+	DistributionChainLink []ResponseDistributionChainLink `xml:"DistributionChainLink"`
+}
+
+type ResponseDistributionChainLink struct {
+	Ordinal          string `xml:"Ordinal"`
+	OrgRole          string `xml:"OrgRole"`
+	ParticipatingOrg struct {
+		Name  string `xml:"Name"`
+		OrgID string `xml:"OrgID"`
+	} `xml:"ParticipatingOrg"`
+	SalesAgent struct {
+		SalesAgentID string `xml:"SalesAgentID"`
+	} `xml:"SalesAgent"`
+	SalesBranch struct {
+		SalesBranchID string `xml:"SalesBranchID"`
+	} `xml:"SalesBranch"`
+}
+
+type ResponsePayloadAttributes struct {
+	Ns0           string `xml:"ns0,attr"`
+	Ns3           string `xml:"ns3,attr"`
+	CorrelationID string `xml:"CorrelationID"`
+	PrimaryLangID string `xml:"PrimaryLangID"`
+	Timestamp     string `xml:"Timestamp"`
+	TrxID         string `xml:"TrxID"`
+	VersionNumber string `xml:"VersionNumber"`
+}
+
 type NDCError struct {
 	Code       string `xml:"Code"`
 	DescText   string `xml:"DescText"`
 	StatusText string `xml:"StatusText"`
 	TypeCode   string `xml:"TypeCode"`
 }
+
+// --- Shared helpers ---
 
 func formatISODuration(d time.Duration) string {
 	totalMinutes := int(d.Minutes())
